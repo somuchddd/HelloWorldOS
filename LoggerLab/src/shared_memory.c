@@ -1,4 +1,3 @@
-
 #include "shared_memory.h"
 
 #ifdef _WIN32
