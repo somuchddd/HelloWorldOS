@@ -131,12 +131,15 @@ static void cleanup(void) {
     last_cleanup = now;
 }
 
+
 int logger_open(void) {
 #ifdef _WIN32
     _mkdir("logs");
 #else
     mkdir("logs", 0755);
 #endif
+
+    cleanup();
 
     measurements = fopen("logs/measurements.csv", "a");
     hourly = fopen("logs/hourly.csv", "a");
@@ -159,10 +162,13 @@ int logger_open(void) {
         fprintf(daily,
                 "epoch_seconds,date,average_temperature,samples\n");
 
-    cleanup();
+    fflush(measurements);
+    fflush(hourly);
+    fflush(daily);
 
     return 0;
 }
+
 
 void logger_add(double temperature) {
     time_t now = get_time();
