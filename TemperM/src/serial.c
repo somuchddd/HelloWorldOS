@@ -1,3 +1,4 @@
+
 #ifndef _WIN32
 #define _DEFAULT_SOURCE
 #endif
@@ -46,6 +47,8 @@ int serial_open(serial_port_t *p, const char *name, int baud) {
         serial_close(p);
         return -1;
     }
+
+    PurgeComm(p->handle, PURGE_RXCLEAR);
 
     return 0;
 }
@@ -123,6 +126,8 @@ int serial_open(serial_port_t *p, const char *name, int baud) {
         serial_close(p);
         return -1;
     }
+
+    tcflush(p->fd, TCIFLUSH);
 
     return 0;
 }

@@ -8,3 +8,4 @@ build/
 *.so
 *.pdb
 *.log
+logs/
